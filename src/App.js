@@ -1,24 +1,37 @@
-import logo from './logo.svg';
 import './App.css';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import Dashboard from './components/Dashboard';
+import AddStudent from './components/AddStudent';
+import StudentList from './components/StudentList';
+import UpdateStudent from './components/UpdateStudent';
+import AddFaculty from './components/AddFaculty';
+import FacultyList from './components/FacultyList';
+import UpdateFaculty from './components/UpdateFaculty';
+import SignUp from './components/SignUp';
+import Login from './components/Login';
+import HomePage from './components/HomePage';
+
+
+const myRouter = createBrowserRouter([
+  {path:"/", Component:HomePage},
+  {path:'signUp', Component:SignUp},
+  {path:'login', Component:Login},
+  {path:'dashboard',Component:Dashboard, children:[
+    {path:'', Component:StudentList},
+    {path:"addStudent", Component:AddStudent},
+    {path:"studentList", Component:StudentList},
+    {path:"updateStudent",Component:UpdateStudent},
+    {path:"addFaculty",Component:AddFaculty},
+    {path:"facultyList",Component:FacultyList},
+    {path:"updateFaculty",Component:UpdateFaculty},
+  ]}
+]);
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <RouterProvider router={myRouter}/>
+    </>
   );
 }
 
